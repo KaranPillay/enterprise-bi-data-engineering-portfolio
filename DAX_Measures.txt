@@ -1,0 +1,45 @@
+Total Units = SUM(Production[TotalUnits])
+
+Good Units = SUM(Production[GoodUnits])
+
+Plan Units = SUM(Production[PlanUnits])
+
+Planned Minutes = SUM(Production[PlannedMinutes])
+
+Run Minutes = SUM(Production[RunMinutes])
+
+Ideal Minutes = SUM(Production[IdealMinutes])
+
+Availability = DIVIDE([Run Minutes], [Planned Minutes])
+
+Performance = DIVIDE([Ideal Minutes], [Run Minutes])
+
+Quality Yield = DIVIDE([Good Units], [Total Units])
+
+OEE = [Availability] * [Performance] * [Quality Yield]
+
+OEE Target = 0.85
+
+Plan Attainment = DIVIDE([Good Units], [Plan Units])
+
+Plan Target = 1
+
+Yield Target = 0.98
+
+On-time Delivery = DIVIDE(SUM(Production[OnTimeOrders]), SUM(Production[Orders]))
+
+OTD Target = 0.95
+
+Downtime Hours = DIVIDE(SUM(Production[DowntimeMinutes]), 60)
+
+Rejected Units = [Total Units] - [Good Units]
+
+OEE Gap pp = 100 * ([OEE] - [OEE Target])
+
+Plan Gap pp = 100 * ([Plan Attainment] - [Plan Target])
+
+Yield Gap pp = 100 * ([Quality Yield] - [Yield Target])
+
+OTD Gap pp = 100 * ([On-time Delivery] - [OTD Target])
+
+OEE Status = IF(ISBLANK([OEE]), BLANK(), SWITCH(TRUE(), [OEE] >= 0.85, "On target", [OEE] >= 0.8, "Watch", "At risk"))

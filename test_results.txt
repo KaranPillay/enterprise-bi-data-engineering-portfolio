@@ -1,0 +1,12 @@
+test_bad_reference_rejected_before_mutation (test_pipeline.PipelineTests.test_bad_reference_rejected_before_mutation) ... ok
+test_business_keys_and_integrity (test_pipeline.PipelineTests.test_business_keys_and_integrity) ... ok
+test_idempotent (test_pipeline.PipelineTests.test_idempotent) ... ok
+test_latest_source_revision_wins (test_pipeline.PipelineTests.test_latest_source_revision_wins) ... ok
+test_money_reconciles (test_pipeline.PipelineTests.test_money_reconciles) ... ok
+test_quality_reasons (test_pipeline.PipelineTests.test_quality_reasons) ... ok
+test_reconciliation (test_pipeline.PipelineTests.test_reconciliation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.858s
+
+OK

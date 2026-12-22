@@ -1,0 +1,28 @@
+table Plant
+	lineageTag: a1611a87-7c65-5b64-a787-82000681c3ea
+
+	column PlantKey
+		dataType: int64
+		sourceColumn: PlantKey
+		lineageTag: 164071ce-1451-596d-9fb1-64d74ba96925
+		summarizeBy: none
+		isHidden
+		isKey
+
+	column Plant
+		dataType: string
+		sourceColumn: Plant
+		lineageTag: e0efbd06-51b5-51c2-ab72-de2c3580b180
+		summarizeBy: none
+
+	partition Plant = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.FromText("UGxhbnRLZXksUGxhbnQKMSxQaG9lbml4CjIsRGFsbGFzCjMsRGV0cm9pdAo0LFJhbGVpZ2gK", BinaryEncoding.Base64), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"PlantKey", Int64.Type}, {"Plant", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

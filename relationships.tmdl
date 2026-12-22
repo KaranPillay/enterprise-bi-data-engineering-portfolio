@@ -1,0 +1,12 @@
+relationship 9b4bb0eb-ccc5-5825-a1ca-36279fecbf22
+	fromColumn: Production.Date
+	toColumn: Calendar.Date
+
+relationship 502c7f59-d950-5491-8b92-f6e134c18171
+	fromColumn: Production.PlantKey
+	toColumn: Plant.PlantKey
+
+relationship 875adf9c-2529-5532-ad0b-83d58a42a9b7
+	fromColumn: Production.ShiftKey
+	toColumn: Shift.ShiftKey
+

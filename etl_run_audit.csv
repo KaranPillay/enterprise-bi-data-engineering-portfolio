@@ -1,0 +1,2 @@
+batch_id,source_rows,accepted_rows,quarantined_rows,superseded_rows,revenue_usd_cents,reconciliation_status
+fff5fb41547086b9,3078,3000,18,60,207611793,PASS

@@ -1,0 +1,16 @@
+{
+  "name": "Product Intelligence",
+  "dataColors": [
+    "#0B958F",
+    "#A4BAC9",
+    "#C18434",
+    "#315E7D",
+    "#C45146"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#20384D",
+  "tableAccent": "#0B958F",
+  "good": "#0B958F",
+  "neutral": "#C18434",
+  "bad": "#C45146"
+}

@@ -1,0 +1,23 @@
+{
+  "batch_id": "fff5fb41547086b9",
+  "bronze": 3078,
+  "silver": 3000,
+  "quarantine": 18,
+  "superseded": 60,
+  "revenue_usd": 2076117.93,
+  "gross_profit_usd": 900620.78,
+  "units": 16682,
+  "reconciliation": "PASS",
+  "reject_reasons": {
+    "INVALID_QUANTITY": 3,
+    "INVALID_PRICE": 3,
+    "INVALID_DATE": 3,
+    "UNKNOWN_PRODUCT": 3,
+    "INVALID_CURRENCY": 3,
+    "MISSING_CUSTOMER": 3
+  },
+  "dedup_dispositions": {
+    "EXACT_REPEAT": 30,
+    "SUPERSEDED_UPDATE": 30
+  }
+}

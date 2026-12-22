@@ -1,0 +1,28 @@
+table Shift
+	lineageTag: 39c2eeeb-c722-5aad-8548-779421a94c43
+
+	column ShiftKey
+		dataType: int64
+		sourceColumn: ShiftKey
+		lineageTag: ce611f4c-e055-5a04-a6f7-068edb047945
+		summarizeBy: none
+		isHidden
+		isKey
+
+	column Shift
+		dataType: string
+		sourceColumn: Shift
+		lineageTag: 92bf37a2-ef82-591d-ba63-72c553f22c2f
+		summarizeBy: none
+
+	partition Shift = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.FromText("U2hpZnRLZXksU2hpZnQKMSxBIMK3IERheQoyLEIgwrcgU3dpbmcKMyxDIMK3IE5pZ2h0Cg==", BinaryEncoding.Base64), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ShiftKey", Int64.Type}, {"Shift", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

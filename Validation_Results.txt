@@ -1,0 +1,9 @@
+test_executive_reconciliation (test_manufacturing.ManufacturingTests.test_executive_reconciliation) ... ok
+test_grain (test_manufacturing.ManufacturingTests.test_grain) ... ok
+test_sql_plant_metrics (test_manufacturing.ManufacturingTests.test_sql_plant_metrics) ... ok
+test_units_and_minutes (test_manufacturing.ManufacturingTests.test_units_and_minutes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.065s
+
+OK
