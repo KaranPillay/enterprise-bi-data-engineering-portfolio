@@ -1,0 +1,11 @@
+test_executive_totals (test_product_intelligence.ProductTests.test_executive_totals) ... ok
+test_inventory_snapshot_not_sum (test_product_intelligence.ProductTests.test_inventory_snapshot_not_sum) ... ok
+test_net_units (test_product_intelligence.ProductTests.test_net_units) ... ok
+test_query_reconciles_pandas (test_product_intelligence.ProductTests.test_query_reconciles_pandas) ... ok
+test_reference_integrity (test_product_intelligence.ProductTests.test_reference_integrity) ... ok
+test_unique_grain (test_product_intelligence.ProductTests.test_unique_grain) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.148s
+
+OK

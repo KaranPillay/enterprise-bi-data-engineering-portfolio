@@ -1,0 +1,70 @@
+table Calendar
+	lineageTag: eab2c2d6-69d2-52bd-9d65-00975f665d4c
+
+	column MonthStart
+		dataType: dateTime
+		sourceColumn: MonthStart
+		lineageTag: d199fb02-4e99-5bf6-94d2-49c1aee0369f
+		summarizeBy: none
+		isKey
+		formatString: Short Date
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthLabel
+		dataType: string
+		sourceColumn: MonthLabel
+		lineageTag: a1e52f36-65c1-5ed7-8e19-fdc0185dfa9e
+		summarizeBy: none
+		sortByColumn: MonthSort
+
+	column MonthSort
+		dataType: int64
+		sourceColumn: MonthSort
+		lineageTag: 327e328c-384e-53c1-bc8f-cb7cf220562e
+		summarizeBy: none
+		isHidden
+
+	column Year
+		dataType: int64
+		sourceColumn: Year
+		lineageTag: 4beaa97c-b5f0-58a8-860c-aece2e6ea591
+		summarizeBy: none
+
+	column MonthNumber
+		dataType: int64
+		sourceColumn: MonthNumber
+		lineageTag: b7bb50ce-be55-532f-ab91-caa566621bb7
+		summarizeBy: none
+		isHidden
+
+	column Window
+		dataType: string
+		sourceColumn: Window
+		lineageTag: ab3b8cec-a80b-5997-ad51-3b75be9987a5
+		summarizeBy: none
+
+	column CycleMonth
+		dataType: string
+		sourceColumn: CycleMonth
+		lineageTag: ec1652d8-9210-522b-b8bb-8a848f89df45
+		summarizeBy: none
+		sortByColumn: CycleSort
+
+	column CycleSort
+		dataType: int64
+		sourceColumn: CycleSort
+		lineageTag: 70faf15d-995c-5235-bf1e-e7f404a54b5d
+		summarizeBy: none
+		isHidden
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.FromText("TW9udGhTdGFydCxNb250aExhYmVsLE1vbnRoU29ydCxZZWFyLE1vbnRoTnVtYmVyLFdpbmRvdyxDeWNsZU1vbnRoLEN5Y2xlU29ydAoyMDI0LTEyLTAxLERlYyAyMDI0LDIwMjQxMiwyMDI0LDEyLFByaW9yLERlYywxCjIwMjUtMDEtMDEsSmFuIDIwMjUsMjAyNTAxLDIwMjUsMSxQcmlvcixKYW4sMgoyMDI1LTAyLTAxLEZlYiAyMDI1LDIwMjUwMiwyMDI1LDIsUHJpb3IsRmViLDMKMjAyNS0wMy0wMSxNYXIgMjAyNSwyMDI1MDMsMjAyNSwzLFByaW9yLE1hciw0CjIwMjUtMDQtMDEsQXByIDIwMjUsMjAyNTA0LDIwMjUsNCxQcmlvcixBcHIsNQoyMDI1LTA1LTAxLE1heSAyMDI1LDIwMjUwNSwyMDI1LDUsUHJpb3IsTWF5LDYKMjAyNS0wNi0wMSxKdW4gMjAyNSwyMDI1MDYsMjAyNSw2LFByaW9yLEp1biw3CjIwMjUtMDctMDEsSnVsIDIwMjUsMjAyNTA3LDIwMjUsNyxQcmlvcixKdWwsOAoyMDI1LTA4LTAxLEF1ZyAyMDI1LDIwMjUwOCwyMDI1LDgsUHJpb3IsQXVnLDkKMjAyNS0wOS0wMSxTZXAgMjAyNSwyMDI1MDksMjAyNSw5LFByaW9yLFNlcCwxMAoyMDI1LTEwLTAxLE9jdCAyMDI1LDIwMjUxMCwyMDI1LDEwLFByaW9yLE9jdCwxMQoyMDI1LTExLTAxLE5vdiAyMDI1LDIwMjUxMSwyMDI1LDExLFByaW9yLE5vdiwxMgoyMDI1LTEyLTAxLERlYyAyMDI1LDIwMjUxMiwyMDI1LDEyLEN1cnJlbnQsRGVjLDEKMjAyNi0wMS0wMSxKYW4gMjAyNiwyMDI2MDEsMjAyNiwxLEN1cnJlbnQsSmFuLDIKMjAyNi0wMi0wMSxGZWIgMjAyNiwyMDI2MDIsMjAyNiwyLEN1cnJlbnQsRmViLDMKMjAyNi0wMy0wMSxNYXIgMjAyNiwyMDI2MDMsMjAyNiwzLEN1cnJlbnQsTWFyLDQKMjAyNi0wNC0wMSxBcHIgMjAyNiwyMDI2MDQsMjAyNiw0LEN1cnJlbnQsQXByLDUKMjAyNi0wNS0wMSxNYXkgMjAyNiwyMDI2MDUsMjAyNiw1LEN1cnJlbnQsTWF5LDYKMjAyNi0wNi0wMSxKdW4gMjAyNiwyMDI2MDYsMjAyNiw2LEN1cnJlbnQsSnVuLDcKMjAyNi0wNy0wMSxKdWwgMjAyNiwyMDI2MDcsMjAyNiw3LEN1cnJlbnQsSnVsLDgKMjAyNi0wOC0wMSxBdWcgMjAyNiwyMDI2MDgsMjAyNiw4LEN1cnJlbnQsQXVnLDkKMjAyNi0wOS0wMSxTZXAgMjAyNiwyMDI2MDksMjAyNiw5LEN1cnJlbnQsU2VwLDEwCjIwMjYtMTAtMDEsT2N0IDIwMjYsMjAyNjEwLDIwMjYsMTAsQ3VycmVudCxPY3QsMTEKMjAyNi0xMS0wMSxOb3YgMjAyNiwyMDI2MTEsMjAyNiwxMSxDdXJyZW50LE5vdiwxMgo=", BinaryEncoding.Base64), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"MonthStart", type date}, {"MonthLabel", type text}, {"MonthSort", Int64.Type}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"Window", type text}, {"CycleMonth", type text}, {"CycleSort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

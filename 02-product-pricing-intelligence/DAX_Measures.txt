@@ -1,0 +1,55 @@
+Net Revenue = SUM(SalesMonthly[NetRevenue])
+
+Net COGS = SUM(SalesMonthly[NetCOGS])
+
+Revenue Current Months = CALCULATE([Net Revenue], Calendar[Window] = "Current")
+
+Revenue Prior Months = CALCULATE([Net Revenue], Calendar[Window] = "Prior")
+
+L12 Net Revenue = CALCULATE([Net Revenue], REMOVEFILTERS(Calendar), Calendar[Window] = "Current")
+
+Prior L12 Revenue = CALCULATE([Net Revenue], REMOVEFILTERS(Calendar), Calendar[Window] = "Prior")
+
+Revenue Growth = DIVIDE([L12 Net Revenue] - [Prior L12 Revenue], [Prior L12 Revenue])
+
+L12 COGS = CALCULATE([Net COGS], REMOVEFILTERS(Calendar), Calendar[Window] = "Current")
+
+L12 Gross Profit = [L12 Net Revenue] - [L12 COGS]
+
+Realized GM = DIVIDE([L12 Gross Profit], [L12 Net Revenue])
+
+L12 Net Units = CALCULATE(SUM(SalesMonthly[NetUnits]), REMOVEFILTERS(Calendar), Calendar[Window] = "Current")
+
+L12 Gross Units = CALCULATE(SUM(SalesMonthly[GrossUnits]), REMOVEFILTERS(Calendar), Calendar[Window] = "Current")
+
+L12 Returned Units = CALCULATE(SUM(SalesMonthly[ReturnedUnits]), REMOVEFILTERS(Calendar), Calendar[Window] = "Current")
+
+Return Rate = DIVIDE([L12 Returned Units], [L12 Gross Units])
+
+Realized ASP = DIVIDE([L12 Net Revenue], [L12 Net Units])
+
+Current Retail = SELECTEDVALUE(Product[CurrentRetail])
+
+Current Cost = SELECTEDVALUE(Product[CurrentCost])
+
+Theoretical GM = DIVIDE([Current Retail] - [Current Cost], [Current Retail])
+
+Margin Gap bps = IF(HASONEVALUE(Product[Item]), 10000 * ([Realized GM] - [Theoretical GM]))
+
+Inventory Value = CALCULATE(SUM(InventoryMonthly[InventoryValue]), REMOVEFILTERS(Calendar), Calendar[MonthStart] = DATE(2026,11,1))
+
+QOH = CALCULATE(SUM(InventoryMonthly[QOH]), REMOVEFILTERS(Calendar), Calendar[MonthStart] = DATE(2026,11,1))
+
+Average Inventory Value = DIVIDE(CALCULATE(SUM(InventoryMonthly[InventoryValue]), REMOVEFILTERS(Calendar), Calendar[Window] = "Current"), 12)
+
+GMROI = DIVIDE([L12 Gross Profit], [Average Inventory Value])
+
+Inventory Turns = DIVIDE([L12 COGS], [Average Inventory Value])
+
+Weeks Supply = DIVIDE([QOH], DIVIDE([L12 Net Units], 52))
+
+Margin Risk SKUs = COUNTROWS(FILTER(VALUES(Product[Item]), NOT ISBLANK([Realized GM]) && [Realized GM] < 0.2))
+
+Priority Stock Risk = IF(NOT ISBLANK([Realized GM]) && [Realized GM] < 0.2 && [Weeks Supply] > 16, 1, 0)
+
+Product Signal = IF(ISBLANK([Realized GM]), BLANK(), SWITCH(TRUE(), [Realized GM] < 0.2 && [Weeks Supply] > 16, "Margin + stock risk", [Realized GM] < 0.2, "Margin review", [Weeks Supply] > 16, "Inventory review", [GMROI] >= 3 && [Revenue Growth] > 0.1, "Growth opportunity", "Monitor"))

@@ -1,69 +1,46 @@
-# Manufacturing Performance Command Center
+# Karan Pillay | Enterprise BI & Data Engineering Portfolio
 
-A portfolio demonstration by Karan Pillay, based on simulated 2026 manufacturing operations.
+M.S. Data Science | Business Intelligence | Data Analytics | Data Engineering
 
-![Manufacturing performance dashboard](Manufacturing_Performance_Dashboard.png)
+Three complementary, senior-level case studies demonstrate executive analytics, commercial decision support, semantic modeling, data integration, SQL, Python and tested data quality controls.
 
-## Business problem
-Manufacturing leaders need one view of throughput, equipment effectiveness, service and loss causes across four plants and three shifts. The report highlights which plants are below target and factors contributing to lost output.
+## 01 — Manufacturing Performance Command Center
 
-## Executive findings (simulated case)
-- YTD OEE is 81.7%, 3.3 percentage points below the 85% example target.
-- Detroit has 76.8% OEE and 89.3% plan attainment; prioritize a plant-specific loss investigation.
-- Equipment failure accounts for approximately 880 of 2,384 lost hours.
-- Quality yield and on-time delivery meet their example targets overall, while Detroit trails other plants.
+![Manufacturing Performance](01-manufacturing-performance/Manufacturing_Performance_Dashboard.png)
 
-These are demonstration insights, not claims about any former employer. The aggregation identifies where to investigate rather than proving causation.
+**Business focus:** OEE, production versus plan, quality, downtime and on-time delivery across four plants and three shifts.  
+**Technical focus:** Power BI, Power Query, DAX, semantic modeling, dimensional relationships and ratio-of-sums KPIs.  
+**Evidence:** 3,432 synthetic records, four passing SQL/data tests, native PBIP project, interactive HTML design preview and documented definitions.
 
+[Explore manufacturing project](01-manufacturing-performance/README.md)
 
-## Contents
-- Manufacturing.pbip plus .Report and .SemanticModel folders: source-authored editable Power BI project with native visuals, Power Query M data loading, star schema and DAX.
-- Manufacturing_Performance_Dashboard.png: independently rendered portfolio design preview; not a screenshot captured in Power BI Desktop.
-- Manufacturing_Dashboard.html: standalone interactive design preview, without external dependencies. Open in a modern browser.
-- Manufacturing_Data.csv: 3,432 synthetic shift-level records.
-- Manufacturing_Theme.json: optionally import through View > Themes.
-- DAX_Measures.txt: DAX reference.
+## 02 — Product & Pricing Intelligence
 
-## Open the Power BI project
-1. Extract the complete ZIP, keeping folders together. Use a recent Power BI Desktop for Windows with Power BI project format and enhanced report format support.
-2. Open Manufacturing.pbip (or Manufacturing.Report/definition.pbir).
-3. Select Refresh / Apply Changes if prompted. All data is embedded in Power Query M; no credentials or external file paths are needed.
-4. Verify that the default overview shows 81.7% OEE, 2,039,871 good units, 95.2% plan attainment, 98.2% quality yield and 95.5% OTD.
-5. Inspect visuals, filters and formatting. Native visuals are intended to approximate the independently rendered PNG; Power BI Desktop may render type sizes, colors, and cards differently. Save as PBIX or publish from Desktop if desired.
+![Product and Pricing Intelligence](02-product-pricing-intelligence/Product_Pricing_Intelligence.png)
 
-**Validation limitation:** The report and model were authored offline as PBIP/PBIR and TMDL, using documented formats. Power BI Desktop was not available in the environment, so opening, DAX execution, refresh and actual visual rendering have not been tested in Desktop. The PNG metrics were independently calculated against the CSV.
+**Business focus:** pricing, revenue growth, realized margin, GMROI, inventory productivity and prioritized SKU exceptions.  
+**Technical focus:** multi-fact star schema, rolling-period measures, snapshot semantics, SQL and independently reconciled pandas calculations.  
+**Evidence:** 360 SKUs, 8,640 monthly sales rows, 8,640 monthly inventory snapshots, six passing validation tests, native PBIP source and DAX definitions.
 
-## Model
-Fact: Production (grain: work date × plant × shift; 3,432 rows).
-Dimensions: Calendar, Plant, Shift; one-to-many, single-direction relationships from each dimension to Production. Data is fictional, with primary downtime cause per shift for demonstration only. Dates Jan 1 to Nov 30, 2026; Sundays have no planned production; periods filter the calendar.
+[Explore commercial intelligence project](02-product-pricing-intelligence/README.md)
 
-## Business definitions
-- Availability = run minutes / planned production minutes.
-- Performance = standard cycle-time-equivalent minutes / run minutes.
-- Quality yield = accepted units / total units. Rework is not separately modeled.
-- OEE = availability × performance × quality yield (weighted component ratios, rather than average of shift-level OEE).
-- Plan attainment = good units / planned good units.
-- On-time delivery = on-time orders / total orders.
-- Downtime hours = (planned production minutes - run minutes) / 60; assigned to one simulated primary cause per shift.
-- OEE status = On target at >=85%, Watch at 80% to <85%, At risk below 80%. Targets are demonstration assumptions, not regulatory or company standards.
-- No actual employer or customer data is included.
+## 03 — Multi-Entity Sales Data Platform
 
-## Reproduce the synthetic source
-From the project root: `python scripts/generate_data.py` (requires pandas and numpy). This recreates the CSV and a compact preview dataset.
+![Data Engineering Architecture](03-data-engineering-lakehouse/Data_Engineering_Architecture.png)
 
-## Interview talking points
-- Why ratio-of-sums is preferable to averaging individual shift OEE percentages.
-- How dimension filtering propagates to the fact table and why the fact grain matters.
-- How component drivers, plan attainment and operational exceptions support prioritization.
-- How a productionized model would incorporate downtime events, work orders, product-specific cycle standards, and incremental refresh.
+**Business focus:** integrate separate regional ERP extracts into reliable group-wide sales and profit reporting.  
+**Technical focus:** canonical schema, medallion pattern, Python, SQL, deduplication, quality quarantine, currency normalization, dimensional keys, source lineage and reconciliation.  
+**Evidence:** executable local pipeline; seven passing automated tests; SQL marts and audit extracts; proposed Fabric / Azure production mapping.
 
-## Independent SQL validation
+[Explore data engineering project](03-data-engineering-lakehouse/README.md)
 
-The SQL reference query in sql/manufacturing_kpis.sql derives plant KPIs using the same weighted business definitions as the DAX model. To execute four automated data/SQL tests:
+## Methodology & disclosure
 
-~~~bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-~~~
+All data, SKUs and business entities are fictional; projects are AI-assisted portfolio demonstrations and not former-employer work. The dashboards are independently rendered design previews. Native PBIP definitions were authored offline: open, refresh and verify them in Power BI Desktop before describing them as live reports. The local SQL/Python data engineering implementation and product calculations were executed and tested. The Fabric architecture is a proposed production mapping, not a live cloud deployment.
 
-Tests verify shift grain, quantity and minute constraints, total reconciliation and the plant-level SQL measures. Power BI runtime verification still requires Desktop.
+The portfolio emphasizes business definitions, grain, data quality, reproducibility, and decision-support limitations. No confidential employer data, PII, tokens or credentials are included.
+
+## Contact
+
+- LinkedIn: [Karan Pillay](https://www.linkedin.com/in/karan-pillay/)
+- GitHub: [KaranPillay](https://github.com/KaranPillay)

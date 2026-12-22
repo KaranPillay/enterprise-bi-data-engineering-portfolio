@@ -1,0 +1,15 @@
+relationship 1b832c5b-5f8a-5060-9993-700e9acdd902
+	fromColumn: SalesMonthly.MonthStart
+	toColumn: Calendar.MonthStart
+
+relationship ba2c4dcd-2d87-56c3-b7f6-1d62b27e6d01
+	fromColumn: SalesMonthly.Item
+	toColumn: Product.Item
+
+relationship 5dcb4954-0871-579e-a103-6c01f5c75502
+	fromColumn: InventoryMonthly.MonthStart
+	toColumn: Calendar.MonthStart
+
+relationship b5a4d1b0-fe7b-503c-886f-28c41cdbc4ac
+	fromColumn: InventoryMonthly.Item
+	toColumn: Product.Item

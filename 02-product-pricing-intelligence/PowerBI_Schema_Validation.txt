@@ -1,0 +1,1 @@
+Native PBIR/PBIP report JSON structural schema validation: 22 files, 0 errors. Desktop runtime not tested.
